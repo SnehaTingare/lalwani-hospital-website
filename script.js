@@ -1,0 +1,302 @@
+let images=[
+    "images/slider1.png",
+    "images/slider2.png",
+    "images/slider3.png"
+]
+
+let i=0;
+
+function changeImage(){
+    i++;
+
+    if(i>=images.length){
+        i=0;
+    }
+
+    let slide = document.getElementById("slideImage");
+    slide.style.opacity = 0;
+
+    setTimeout(function(){
+        slide.src =images[i];
+        slide.style.opacity=1;
+    },500);
+}
+
+setInterval(changeImage,3000);
+
+
+let originalTexts = new Map();
+let marathiTranslator = null;
+
+
+function getTextNodes() {
+
+    let walker = document.createTreeWalker(
+        document.body,
+        NodeFilter.SHOW_TEXT
+    );
+
+    let nodes = [];
+
+    while (walker.nextNode()) {
+
+        let node = walker.currentNode;
+
+        if (
+            node.textContent.trim() !== "" &&
+            !node.parentElement.closest(
+                "script, style, noscript, textarea, input, select, option, svg, [data-no-translate]"
+            )
+        ) {
+            nodes.push(node);
+        }
+    }
+
+    return nodes;
+}
+
+
+async function translateToMarathi() {
+
+    let status = document.getElementById("translationStatus");
+
+    try {
+
+        if (!("Translator" in self)) {
+            status.innerText =
+                "Your Chrome browser does not support AI translation.";
+            return;
+        }
+
+        status.innerText = "Checking translation support...";
+
+        let availability = await Translator.availability({
+            sourceLanguage: "en",
+            targetLanguage: "mr"
+        });
+
+        if (availability === "unavailable") {
+            status.innerText =
+                "Marathi translation is unavailable on this device.";
+            return;
+        }
+
+        status.innerText = "Preparing Marathi translation...";
+
+        if (!marathiTranslator) {
+
+            marathiTranslator = await Translator.create({
+                sourceLanguage: "en",
+                targetLanguage: "mr",
+
+                monitor(monitor) {
+                    monitor.addEventListener(
+                        "downloadprogress",
+                        (event) => {
+                            let percent = Math.round(event.loaded * 100);
+
+                            status.innerText =
+                                "Downloading language model: " +
+                                percent + "%";
+                        }
+                    );
+                }
+            });
+        }
+
+        let nodes = getTextNodes();
+
+        nodes.forEach(node => {
+            if (!originalTexts.has(node)) {
+                originalTexts.set(node, node.textContent);
+            }
+        });
+
+        status.innerText = "Translating into Marathi...";
+
+        for (let node of nodes) {
+
+            let original = originalTexts.get(node);
+
+            if (!original || !original.trim()) {
+                continue;
+            }
+
+            let translated =
+                await marathiTranslator.translate(original);
+
+            node.textContent = translated;
+        }
+
+        document.documentElement.lang = "mr";
+
+        status.innerText = "मराठी भाषा निवडली आहे.";
+
+        document.getElementById("englishBtn")
+            .classList.remove("active");
+
+        document.getElementById("marathiBtn")
+            .classList.add("active");
+
+    } catch (error) {
+
+        console.error("Translation error:", error);
+
+       
+        restoreEnglish();
+
+        status.innerText =
+            "Translation failed. Please try again.";
+    }
+}
+
+
+function restoreEnglish() {
+
+    originalTexts.forEach((original, node) => {
+        if (node.isConnected) {
+            node.textContent = original;
+        }
+    });
+
+    document.documentElement.lang = "en";
+
+    document.getElementById("englishBtn")
+        .classList.add("active");
+
+    document.getElementById("marathiBtn")
+        .classList.remove("active");
+
+    document.getElementById("translationStatus")
+        .innerText = "English selected.";
+}
+
+
+document.getElementById("marathiBtn")
+    .addEventListener("click", translateToMarathi);
+
+document.getElementById("englishBtn")
+    .addEventListener("click", restoreEnglish);
+
+
+ 
+
+const chatbotToggle = document.getElementById("chatbotToggle");
+const chatbotPopup = document.getElementById("chatbotPopup");
+const closeChat = document.getElementById("closeChat");
+
+
+chatbotToggle.addEventListener("click", function () {
+    chatbotPopup.classList.toggle("active");
+});
+
+
+closeChat.addEventListener("click", function () {
+    chatbotPopup.classList.remove("active");
+});
+
+
+
+
+//SERVICES
+
+const servicesContainer = document.querySelector(".services-container");
+const serviceCards = document.querySelectorAll(".service-card");
+const serviceDots = document.querySelectorAll(".service-dot");
+
+const totalCards = serviceCards.length;
+const visibleDots = 5;
+
+serviceDots.forEach((dot, index) => {
+    dot.addEventListener("click", function () {
+
+        const targetLeft =
+            serviceCards[index].getBoundingClientRect().left -
+            servicesContainer.getBoundingClientRect().left +
+            servicesContainer.scrollLeft;
+
+        servicesContainer.scrollTo({
+            left: targetLeft,
+            behavior: "smooth"
+        });
+    });
+});
+
+
+function updateDots() {
+
+    let activeIndex = 0;
+    let minDistance = Infinity;
+
+    serviceCards.forEach((card, index) => {
+
+        const distance = Math.abs(
+            card.getBoundingClientRect().left -
+            servicesContainer.getBoundingClientRect().left
+        );
+
+        if (distance < minDistance) {
+            minDistance = distance;
+            activeIndex = index;
+        }
+    });
+
+   
+    let start = Math.max(
+        0,
+        Math.min(activeIndex - 2, totalCards - visibleDots)
+    );
+
+    serviceDots.forEach((dot, index) => {
+
+        if (index >= start && index < start + visibleDots) {
+            dot.style.display = "block";
+        } else {
+            dot.style.display = "none";
+        }
+
+        dot.classList.toggle("active", index === activeIndex);
+    });
+}
+
+
+
+servicesContainer.addEventListener("scroll", updateDots);
+
+
+window.addEventListener("resize", updateDots);
+
+updateDots();
+
+
+
+
+// CONTACT PAGE BOOKING FORM
+
+const bookingForm = document.getElementById("bookingForm");
+
+if (bookingForm) {
+
+    const dateInput = document.getElementById("appointmentDate");
+
+    // Prevent selecting past dates
+    const today = new Date();
+    const localDate = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().split("T")[0];
+
+    dateInput.min = localDate;
+
+    bookingForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const status = document.getElementById("bookingStatus");
+
+        status.textContent =
+            "Your form is ready! Please connect a booking service to receive appointment requests.";
+
+        bookingForm.reset();
+        dateInput.min = localDate;
+    });
+}
