@@ -578,3 +578,42 @@ if (testimonialsTrack) {
     startSlider();
 
 }
+
+// ANC Enrolment Popup
+
+const ancPopup = document.getElementById("ancPopup");
+const openAncForm = document.getElementById("openAncForm");
+const closeAncForm = document.getElementById("closeAncForm");
+const ancEnrollmentForm = document.getElementById("ancEnrollmentForm");
+
+if (ancPopup && openAncForm && closeAncForm) {
+
+    // Open popup
+    openAncForm.addEventListener("click", function () {
+        ancPopup.classList.add("active");
+    });
+
+    // Close popup
+    closeAncForm.addEventListener("click", function () {
+        ancPopup.classList.remove("active");
+    });
+
+    // Close when clicking outside
+    ancPopup.addEventListener("click", function (event) {
+        if (event.target === ancPopup) {
+            ancPopup.classList.remove("active");
+        }
+    });
+
+    // Submit form
+    if (ancEnrollmentForm) {
+        ancEnrollmentForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            alert("Thank you for your interest! Our team will contact you soon.");
+
+            ancEnrollmentForm.reset();
+            ancPopup.classList.remove("active");
+        });
+    }
+}

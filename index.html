@@ -41,7 +41,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
         <a href="doctors.html">Doctors</a>
         <a href="packages.html">Packages</a>
-        <a href="#blogs">Blogs</a>
+        <a href="blogs.html">Blogs</a>
         <a href="contact.html">Contact Us</a>
         </div>
 
@@ -533,7 +533,130 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
         </div>
     </div>
 
+
+    <div class="reviews-button">
+    <a href="https://www.google.com/search?kgmid=/g/11j4t9l0f6&hl=en-IN&q=Lalwani+Mother+and+Child+Care+Hospital&kgs=ef898181608a9727&shndl=30&shem=lose&source=sh/x/kp/osrp/m5/1#lrd=0x3bc2c1d715f7f4ff:0x18de43d86be0b3d4,1"
+       target="_blank"
+       rel="noopener noreferrer">
+        Read More
+        <i class="fas fa-arrow-right"></i>
+    </a>
+</div>
+
 </section>
+
+<!-- ANC Classes Section -->
+<section class="anc-section">
+
+    <div class="anc-content">
+
+        <span class="anc-label">ENROLL NOW</span>
+
+        <h2>Join Our ANC Class Today</h2>
+
+        <p>
+            Our ANC classes provide tailored support and expert guidance,
+            empowering you to navigate motherhood with confidence,
+            including preparation for labour.
+        </p>
+
+        <div class="anc-features">
+
+            <div class="anc-feature">
+                <i class="fas fa-heart"></i>
+                Prenatal Health & Fitness
+            </div>
+
+            <div class="anc-feature">
+                <i class="fas fa-baby"></i>
+                Labour & Delivery Options
+            </div>
+
+            <div class="anc-feature">
+                <i class="fas fa-child"></i>
+                Newborn Care Essentials
+            </div>
+
+            <div class="anc-feature">
+                <i class="fas fa-spa"></i>
+                Prenatal Yoga Sessions
+            </div>
+
+            <div class="anc-feature">
+                <i class="fas fa-music"></i>
+                Dance Therapy
+            </div>
+
+            <div class="anc-feature">
+                <i class="fas fa-apple-whole"></i>
+                Nutrition & Lifestyle Changes
+            </div>
+
+        </div>
+
+        <button type="button" class="anc-enroll-btn" id="openAncForm">
+            Enroll Now
+            <i class="fas fa-arrow-right"></i>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ANC Enrolment Popup -->
+<div class="anc-popup-overlay" id="ancPopup">
+
+    <div class="anc-popup">
+
+        <button type="button" class="anc-close" id="closeAncForm">
+            &times;
+        </button>
+
+        <h2>Enroll in Our ANC Classes</h2>
+
+        <p>Fill in your details and our team will contact you.</p>
+
+        <form id="ancEnrollmentForm">
+
+            <label for="ancName">Full Name</label>
+            <input type="text" id="ancName" name="name"
+                   placeholder="Enter your full name" required>
+
+            <label for="ancPhone">Phone Number</label>
+            <input type="tel" id="ancPhone" name="phone"
+                   placeholder="Enter 10 digit mobile number"
+                   pattern="[0-9]{10}" maxlength="10" required>
+
+            <label for="ancEmail">Email Address</label>
+            <input type="email" id="ancEmail" name="email"
+                   placeholder="Enter your email" required>
+
+            <label for="ancWeek">Current Pregnancy Week</label>
+            <input type="number" id="ancWeek" name="pregnancyWeek"
+                   min="1" max="42" placeholder="Example: 20" required>
+
+            <label for="ancInterest">Interested In</label>
+            <select id="ancInterest" name="interest" required>
+                <option value="">Select a class</option>
+                <option>Prenatal Health & Fitness</option>
+                <option>Labour & Delivery Options</option>
+                <option>Newborn Care Essentials</option>
+                <option>Prenatal Yoga Sessions</option>
+                <option>Dance Therapy</option>
+                <option>Nutrition & Lifestyle Changes</option>
+                <option>All ANC Classes</option>
+            </select>
+
+            <button type="submit" class="anc-submit-btn">
+                Submit Enrolment
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
 
 
 
