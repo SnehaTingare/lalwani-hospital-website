@@ -40,7 +40,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
 
         <a href="doctors.html">Doctors</a>
-        <a href="#packages">Packages</a>
+        <a href="packages.html">Packages</a>
         <a href="#blogs">Blogs</a>
         <a href="contact.html">Contact Us</a>
         </div>
@@ -75,11 +75,13 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
             and advanced medical facilities for you and
             your little one.
         </p>
-        <a href="#contact" class="home-btn">Book an Appointment</a>
+     <button type="button" class="home-btn" id="homeBookingBtn">
+    Book an Appointment
+</button>
     </div>
 
      <div class="slider">
-        <img id="slideImage" src="images/slide1.png" alt="Pregnancy Care">
+        <img id="slideImage" src="images/slider1.png" alt="Pregnancy Care">
     </div>
 
     </section>  
@@ -261,6 +263,80 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
 
 
+
+<!-- PREGNANCY CALCULATOR SECTION -->
+
+<section class="pregnancy-calculator" id="pregnancyCalculator">
+
+    <!-- LEFT IMAGE -->
+
+    <div class="pregnancy-image">
+        <img src="https://sa1s3.patientpop.com/assets/docs/2473.jpg"
+             alt="Pregnant mother holding her baby bump">
+
+        
+    </div>
+
+
+    <!-- RIGHT CALCULATOR -->
+
+    <div class="calculator-content">
+
+        <span class="calculator-label">PREGNANCY CALCULATOR</span>
+
+        <h2>Calculate Your Due Date</h2>
+
+        <p class="calculator-description">
+            Find out your estimated delivery date and track
+            how far along you are in your pregnancy.
+        </p>
+
+        <form id="pregnancyForm">
+
+            <label for="lastPeriod">
+                First Day of Your Last Menstrual Period
+            </label>
+
+            <input type="date" id="lastPeriod" required>
+
+            <button type="submit">
+                Calculate My Due Date
+                <i class="fas fa-arrow-right"></i>
+            </button>
+
+        </form>
+
+        <!-- CALCULATION RESULT -->
+
+        <div class="pregnancy-result" id="pregnancyResult">
+
+            <h3>Your Pregnancy Results</h3>
+
+            <div class="result-item">
+                <span>Estimated Due Date</span>
+                <strong id="dueDate"></strong>
+            </div>
+
+            <div class="result-item">
+                <span>Current Pregnancy</span>
+                <strong id="pregnancyWeeks"></strong>
+            </div>
+
+            <div class="result-item">
+                <span>Current Trimester</span>
+                <strong id="pregnancyTrimester"></strong>
+            </div>
+
+            <p class="result-note">
+                This is an estimated date. Actual delivery timing
+                may vary. Consult your doctor for confirmation.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
 
 
 

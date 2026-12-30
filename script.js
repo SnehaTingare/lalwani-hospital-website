@@ -365,6 +365,15 @@ const popupAppointmentDate = document.getElementById("popupAppointmentDate");
 
 if (bookingPopup) {
 
+    // Open popup when homepage button is clicked
+const homeBookingBtn = document.getElementById("homeBookingBtn");
+
+if (homeBookingBtn) {
+    homeBookingBtn.addEventListener("click", function () {
+        bookingPopup.classList.add("active");
+    });
+}
+
    // Show popup 5 seconds after homepage loads
 window.addEventListener("load", function () {
     setTimeout(function () {
@@ -403,4 +412,101 @@ window.addEventListener("load", function () {
         popupBookingForm.reset();
         bookingPopup.classList.remove("active");
     });
+}
+
+
+
+/* ============================= */
+/* PREGNANCY CALCULATOR */
+/* ============================= */
+
+const pregnancyForm = document.getElementById("pregnancyForm");
+
+if (pregnancyForm) {
+
+    const lastPeriod = document.getElementById("lastPeriod");
+
+    const pregnancyResult = document.getElementById("pregnancyResult");
+
+    const dueDateOutput = document.getElementById("dueDate");
+
+    const weeksOutput = document.getElementById("pregnancyWeeks");
+
+    const trimesterOutput = document.getElementById("pregnancyTrimester");
+
+
+    // Get today's date without time
+    function getToday() {
+        const today = new Date();
+
+        today.setHours(0, 0, 0, 0);
+
+        return today;
+    }
+
+    lastPeriod.max = getToday().toISOString().split("T")[0];
+
+
+    pregnancyForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const lmp = new Date(lastPeriod.value + "T00:00:00");
+
+        const today = getToday();
+
+        if (isNaN(lmp.getTime()) || lmp > today) {
+            alert("Please enter a valid last menstrual period date.");
+            return;
+        }
+
+        const difference = today - lmp;
+
+        const totalDays = Math.floor(difference / (1000 * 60 * 60 * 24));
+
+        const weeks = Math.floor(totalDays / 7);
+
+        const days = totalDays % 7;
+
+
+        // Calculate estimated due date (LMP + 280 days)
+        const dueDate = new Date(lmp);
+
+        dueDate.setDate(dueDate.getDate() + 280);
+
+        const formattedDueDate = dueDate.toLocaleDateString(
+            "en-IN",
+            {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }
+        );
+
+
+        // Calculate trimester
+        let trimester;
+
+        if (totalDays < 98) {
+            trimester = "First Trimester";
+        }
+        else if (totalDays < 196) {
+            trimester = "Second Trimester";
+        }
+        else {
+            trimester = "Third Trimester";
+        }
+
+
+        // Display results
+        dueDateOutput.textContent = formattedDueDate;
+
+        weeksOutput.textContent = weeks + " weeks, " + days + " days";
+
+        trimesterOutput.textContent = trimester;
+
+        pregnancyResult.style.display = "block";
+
+    });
+
 }

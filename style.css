@@ -950,7 +950,7 @@ p {
             rgba(0, 45, 75, 0.75),
             rgba(0, 45, 75, 0.15)
         ),
-        url("images/service-banner.jpg");
+        url("https://media.istockphoto.com/id/963122916/photo/immunization-coverage.jpg?s=612x612&w=0&k=20&c=LmtcmeHb2SL0s7AKO73pgj0oJ9JgJIAys0bloPWDlRY=");
 
     background-size: cover;
     background-position: center;
@@ -1406,6 +1406,351 @@ p {
         padding: 25px 20px;
     }
 }
+
+
+
+/* ============================= */
+/* PACKAGES PAGE DESIGN */
+/* ============================= */
+
+.packages-intro {
+    text-align: center;
+    padding: 55px 5% 65px;
+    background: #ffffff;
+}
+
+/* SMALL PACKAGES LABEL */
+
+.packages-intro span {
+    display: inline-block;
+    background: #eef7ff;
+    color: #3978b8;
+    padding: 10px 28px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* MAIN HEADING */
+
+.packages-intro h2 {
+    color: #10264f;
+    font-size: 46px;
+    font-weight: 500;
+    margin: 25px 0 65px;
+}
+
+.packages-intro p {
+    display: none;
+}
+
+/* PACKAGES GRID */
+
+.packages-section {
+    background: #ffffff;
+    padding: 0 8% 70px;
+}
+
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    column-gap: 25px;
+    row-gap: 45px;
+}
+
+/* INDIVIDUAL PACKAGE */
+
+.package-card {
+    background: transparent;
+    text-align: center;
+    overflow: visible;
+    box-shadow: none;
+    border-radius: 0;
+    transition: transform 0.3s ease;
+}
+
+.package-card:hover {
+    transform: translateY(-5px);
+    box-shadow: none;
+}
+
+/* PACKAGE IMAGE */
+
+.package-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+
+    border-radius: 30px 30px 38px 30px;
+}
+
+/* PACKAGE NAME */
+
+.package-info {
+    padding: 15px 5px 0;
+}
+
+.package-info h3 {
+    color: #10264f;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.package-info p {
+    display: none;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+
+    .packages-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 35px 22px;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .packages-intro {
+        padding: 40px 5% 45px;
+    }
+
+    .packages-intro h2 {
+        font-size: 30px;
+        margin: 22px 0 40px;
+    }
+
+    .packages-section {
+        padding: 0 5% 50px;
+    }
+
+    .packages-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px 15px;
+    }
+
+    .package-card img {
+        height: 145px;
+        border-radius: 22px;
+    }
+
+    .package-info h3 {
+        font-size: 16px;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .packages-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .package-card img {
+        height: 210px;
+    }
+
+}
+/* PACKAGES TOP IMAGE */
+
+.packages-top-image {
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+}
+
+.packages-top-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+@media (max-width: 600px) {
+    .packages-top-image {
+        height: 220px;
+    }
+}
+
+
+/* ============================= */
+/* PREGNANCY CALCULATOR */
+/* ============================= */
+
+.pregnancy-calculator {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+    padding: 80px 8%;
+    background: #f7fbfe;
+}
+
+/* LEFT IMAGE */
+
+.pregnancy-image {
+    position: relative;
+    height: 480px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.pregnancy-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+
+
+
+
+/* RIGHT CALCULATOR */
+
+.calculator-content {
+    padding: 15px 0;
+}
+
+.calculator-label {
+    display: inline-block;
+    color: #1476b8;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.calculator-content h2 {
+    color: #10264f;
+    font-size: 38px;
+    margin: 18px 0;
+}
+
+.calculator-description {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* FORM */
+
+#pregnancyForm label {
+    display: block;
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+#pregnancyForm input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+}
+
+#pregnancyForm button {
+    width: 100%;
+    padding: 15px;
+    background: #1476b8;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#pregnancyForm button:hover {
+    background: #075b91;
+}
+
+/* RESULT */
+
+.pregnancy-result {
+    display: none;
+    margin-top: 25px;
+    padding: 22px;
+    background: white;
+    border: 1px solid #dceaf5;
+    border-radius: 10px;
+}
+
+.pregnancy-result h3 {
+    color: #1476b8;
+    margin-bottom: 18px;
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.result-item span {
+    color: #555;
+}
+
+.result-item strong {
+    color: #10264f;
+    text-align: right;
+}
+
+.result-note {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+
+    .pregnancy-calculator {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 50px 6%;
+    }
+
+    .pregnancy-image {
+        height: 350px;
+    }
+
+    .calculator-content h2 {
+        font-size: 30px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .pregnancy-image {
+        height: 280px;
+    }
+
+    
+
+    .result-item {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+}
+
+
 
 
 
