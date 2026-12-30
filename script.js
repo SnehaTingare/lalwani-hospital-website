@@ -510,3 +510,71 @@ if (pregnancyForm) {
     });
 
 }
+
+// Infinite Testimonials Slider
+
+const testimonialsTrack = document.getElementById("testimonialsTrack");
+
+if (testimonialsTrack) {
+
+    const originalCards = Array.from(testimonialsTrack.children);
+    const totalCards = originalCards.length;
+
+    // Duplicate cards for continuous looping
+    originalCards.forEach(card => {
+        testimonialsTrack.appendChild(card.cloneNode(true));
+    });
+
+    let currentIndex = 0;
+    let sliderTimer;
+
+    function moveTestimonials() {
+
+        const card = originalCards[0];
+        const gap = parseFloat(
+            getComputedStyle(testimonialsTrack).columnGap
+        ) || 0;
+
+        const cardWidth = card.getBoundingClientRect().width;
+
+        currentIndex++;
+
+        testimonialsTrack.style.transform =
+            `translateX(-${currentIndex * (cardWidth + gap)}px)`;
+
+        if (currentIndex === totalCards) {
+            testimonialsTrack.addEventListener("transitionend", resetSlider, {
+                once: true
+            });
+        }
+    }
+
+    function resetSlider() {
+
+        testimonialsTrack.style.transition = "none";
+        currentIndex = 0;
+
+        testimonialsTrack.style.transform = "translateX(0)";
+
+        // Restore animation
+        testimonialsTrack.offsetHeight;
+
+        testimonialsTrack.style.transition =
+            "transform 0.7s ease-in-out";
+    }
+
+    function startSlider() {
+        clearInterval(sliderTimer);
+        sliderTimer = setInterval(moveTestimonials, 3000);
+    }
+
+    function stopSlider() {
+        clearInterval(sliderTimer);
+    }
+
+    testimonialsTrack.addEventListener("mouseenter", stopSlider);
+    testimonialsTrack.addEventListener("mouseleave", startSlider);
+
+    startSlider();
+
+}
