@@ -343,6 +343,74 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
 </div>
 
+
+
+<!-- AUTOMATIC APPOINTMENT POPUP -->
+
+<div class="booking-overlay" id="bookingPopup">
+
+    <div class="booking-popup">
+
+        <button type="button" class="booking-close" id="closeBookingPopup">
+            &times;
+        </button>
+
+        <div class="popup-heading">
+            <span>WELCOME TO LALWANI</span>
+            <h2>Book an Appointment</h2>
+            <p>We are here to care for you and your little ones.</p>
+        </div>
+
+        <form id="popupBookingForm">
+
+            <div class="popup-form-group">
+                <label>Full Name</label>
+                <input type="text" name="name" placeholder="Enter your name" required>
+            </div>
+
+            <div class="popup-form-group">
+                <label>Phone Number</label>
+                <input type="tel" name="phone" placeholder="Enter 10 digit number"
+                       pattern="[0-9]{10}" maxlength="10" required>
+            </div>
+
+            <div class="popup-form-group">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="popup-form-group">
+                <label>Select Department</label>
+                <select name="department" required>
+                    <option value="">Choose a department</option>
+                    <option>Maternity & Obstetrics</option>
+                    <option>Gynecology</option>
+                    <option>High Risk Pregnancy</option>
+                    <option>Sonography & Lab</option>
+                    <option>IVF</option>
+                    <option>Pediatrics</option>
+                    <option>NICU & PICU</option>
+                    <option>Pediatric Pulmonology</option>
+                </select>
+            </div>
+
+            <div class="popup-form-group">
+                <label>Appointment Date</label>
+                <input type="date" id="popupAppointmentDate" name="date" required>
+            </div>
+
+            <button type="submit" class="popup-submit">
+                Submit Appointment Request
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+
+
+
 <footer class="footer" id="footer">
 
     <div class="footer-container">

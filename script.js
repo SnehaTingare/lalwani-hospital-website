@@ -354,3 +354,53 @@ if (bookingForm) {
 
     });
 }
+
+
+// AUTOMATIC HOMEPAGE BOOKING POPUP
+
+const bookingPopup = document.getElementById("bookingPopup");
+const closeBookingPopup = document.getElementById("closeBookingPopup");
+const popupBookingForm = document.getElementById("popupBookingForm");
+const popupAppointmentDate = document.getElementById("popupAppointmentDate");
+
+if (bookingPopup) {
+
+   // Show popup 5 seconds after homepage loads
+window.addEventListener("load", function () {
+    setTimeout(function () {
+        bookingPopup.classList.add("active");
+    }, 5000);
+});
+
+    // Close popup
+    closeBookingPopup.addEventListener("click", function () {
+        bookingPopup.classList.remove("active");
+    });
+
+    // Close when clicking outside
+    bookingPopup.addEventListener("click", function (event) {
+        if (event.target === bookingPopup) {
+            bookingPopup.classList.remove("active");
+        }
+    });
+
+    // Prevent past dates
+    if (popupAppointmentDate) {
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, "0");
+        const day = String(today.getDate()).padStart(2, "0");
+
+        popupAppointmentDate.min = `${year}-${month}-${day}`;
+    }
+
+    // Form submission
+    popupBookingForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        alert("Your appointment request has been submitted successfully!");
+
+        popupBookingForm.reset();
+        bookingPopup.classList.remove("active");
+    });
+}
