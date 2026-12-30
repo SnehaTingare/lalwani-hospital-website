@@ -950,7 +950,7 @@ p {
             rgba(0, 45, 75, 0.75),
             rgba(0, 45, 75, 0.15)
         ),
-        url("https://media.istockphoto.com/id/963122916/photo/immunization-coverage.jpg?s=612x612&w=0&k=20&c=LmtcmeHb2SL0s7AKO73pgj0oJ9JgJIAys0bloPWDlRY=");
+        url("https://static.vecteezy.com/system/resources/thumbnails/003/500/690/small_2x/doctors-uniform-realistic-background-vector.jpg");
 
     background-size: cover;
     background-position: center;
@@ -1092,11 +1092,31 @@ p {
 /* CONTACT PAGE */
 
 .contact-banner {
-    min-height: 350px;
+    min-height: 400px;
     display: flex;
     align-items: center;
     padding: 65px 8%;
-    background: linear-gradient(90deg, #e5f4fc, #f5fbff);
+
+    background-image: url("https://www.femmenest.com/app/assets/img/banner/services-banner.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    position: relative;
+    box-sizing: border-box;
+}
+
+.contact-banner h1 {
+    color: #1476b8;
+    font-size: 46px;
+    margin: 15px 0;
+}
+
+.contact-banner p {
+    color: #444;
+    font-size: 18px;
+    max-width: 600px;
+    line-height: 1.7;
 }
 
 .contact-banner span,
@@ -1107,18 +1127,7 @@ p {
     letter-spacing: 2px;
 }
 
-.contact-banner h1 {
-    color: #1476b8;
-    font-size: 46px;
-    margin: 15px 0;
-}
 
-.contact-banner p {
-    color: #555;
-    font-size: 18px;
-    max-width: 600px;
-    line-height: 1.7;
-}
 
 .contact-section {
     padding: 65px 7%;
@@ -2100,3 +2109,63 @@ p {
 }
 
 
+/* Individual Service Pages */
+
+.service-page-banner {
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    background: url("images/service-banner.jpg") center/cover no-repeat;
+}
+
+.service-page-content {
+    max-width: 650px;
+}
+
+.service-page-content span {
+    color: #1476b8;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.service-page-content h1 {
+    color: #1476b8;
+    font-size: 46px;
+    margin: 20px 0;
+}
+
+.service-page-content p {
+    color: #444;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.service-book-btn {
+    display: inline-block;
+    background: #1476b8;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    margin-top: 20px;
+}
+
+.service-page-details {
+    padding: 70px 8%;
+    text-align: center;
+}
+
+.service-page-details h2 {
+    color: #1476b8;
+    font-size: 34px;
+    margin-bottom: 20px;
+}
+
+.service-page-details p {
+    color: #555;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 900px;
+    margin: auto;
+}
