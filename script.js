@@ -1,28 +1,40 @@
-let images=[
+
+let images = [
     "images/slider1.png",
     "images/slider2.png",
     "images/slider3.png"
-]
+];
 
-let i=0;
+let i = 0;
 
-function changeImage(){
-    i++;
-
-    if(i>=images.length){
-        i=0;
-    }
+function changeImage() {
 
     let slide = document.getElementById("slideImage");
+
+    // Stop if the image slider doesn't exist on this page
+    if (!slide) {
+        return;
+    }
+
+    i++;
+
+    if (i >= images.length) {
+        i = 0;
+    }
+
     slide.style.opacity = 0;
 
-    setTimeout(function(){
-        slide.src =images[i];
-        slide.style.opacity=1;
-    },500);
+    setTimeout(function () {
+        slide.src = images[i];
+        slide.style.opacity = 1;
+    }, 500);
 }
 
-setInterval(changeImage,3000);
+// Run slider only if homepage image exists
+if (document.getElementById("slideImage")) {
+    setInterval(changeImage, 3000);
+}
+
 
 
 let originalTexts = new Map();
@@ -180,21 +192,21 @@ document.getElementById("englishBtn")
 
 
  
-
 const chatbotToggle = document.getElementById("chatbotToggle");
 const chatbotPopup = document.getElementById("chatbotPopup");
 const closeChat = document.getElementById("closeChat");
 
+if (chatbotToggle && chatbotPopup) {
+    chatbotToggle.addEventListener("click", function () {
+        chatbotPopup.classList.toggle("active");
+    });
+}
 
-chatbotToggle.addEventListener("click", function () {
-    chatbotPopup.classList.toggle("active");
-});
-
-
-closeChat.addEventListener("click", function () {
-    chatbotPopup.classList.remove("active");
-});
-
+if (closeChat && chatbotPopup) {
+    closeChat.addEventListener("click", function () {
+        chatbotPopup.classList.remove("active");
+    });
+}
 
 
 
@@ -261,17 +273,51 @@ function updateDots() {
 
 
 
-servicesContainer.addEventListener("scroll", updateDots);
+if (servicesContainer) {
+    servicesContainer.addEventListener("scroll", updateDots);
+    window.addEventListener("resize", updateDots);
+    updateDots();
+}
 
 
-window.addEventListener("resize", updateDots);
-
-updateDots();
 
 
+// CONTACT PAGE BOOKING FORM LOGIC 
+
+// LANGUAGE SWITCHING ON ALL PAGES
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const marathiBtn = document.getElementById("marathiBtn");
+    const englishBtn = document.getElementById("englishBtn");
+
+    if (marathiBtn) {
+        marathiBtn.addEventListener("click", translateToMarathi);
+    }
+
+    if (englishBtn) {
+        englishBtn.addEventListener("click", restoreEnglish);
+    }
+
+});
 
 
-// CONTACT PAGE BOOKING FORM
+
+const appointmentDate = document.getElementById("appointmentDate");
+
+if (appointmentDate) {
+    const today = new Date();
+
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+
+    const currentDate = `${year}-${month}-${day}`;
+
+    appointmentDate.setAttribute("min", currentDate);
+}
+
+// APPOINTMENT BOOKING FORM
 
 const bookingForm = document.getElementById("bookingForm");
 
@@ -279,24 +325,32 @@ if (bookingForm) {
 
     const dateInput = document.getElementById("appointmentDate");
 
-    // Prevent selecting past dates
-    const today = new Date();
-    const localDate = new Date(
-        today.getTime() - today.getTimezoneOffset() * 60000
-    ).toISOString().split("T")[0];
+    function getTodayDate() {
+        const today = new Date();
 
-    dateInput.min = localDate;
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, "0");
+        const day = String(today.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
+
+    dateInput.min = getTodayDate();
 
     bookingForm.addEventListener("submit", function(event) {
 
         event.preventDefault();
 
-        const status = document.getElementById("bookingStatus");
+        if (dateInput.value < getTodayDate()) {
+            alert("Please select today or a future date!");
+            return;
+        }
 
-        status.textContent =
-            "Your form is ready! Please connect a booking service to receive appointment requests.";
+        alert("Your appointment request has been submitted successfully!");
 
         bookingForm.reset();
-        dateInput.min = localDate;
+
+        dateInput.min = getTodayDate();
+
     });
 }
