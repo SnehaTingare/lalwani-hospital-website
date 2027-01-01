@@ -291,20 +291,26 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
             how far along you are in your pregnancy.
         </p>
 
-        <form id="pregnancyForm">
+       <form id="pregnancyForm">
 
-            <label for="lastPeriod">
-                First Day of Your Last Menstrual Period
-            </label>
+    <label for="lastPeriod">
+        First Day of Your Last Menstrual Period
+    </label>
 
-            <input type="date" id="lastPeriod" required>
+    <input
+        type="date"
+        id="lastPeriod"
+        name="lastPeriod"
+        autocomplete="off"
+        required
+    >
 
-            <button type="submit">
-                Calculate My Due Date
-                <i class="fas fa-arrow-right"></i>
-            </button>
+    <button type="submit">
+        Calculate My Due Date
+        <i class="fas fa-arrow-right"></i>
+    </button>
 
-        </form>
+</form>
 
         <!-- CALCULATION RESULT -->
 
@@ -385,14 +391,25 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
         </div>
 
         <div class="chatbot-input">
-            <input type="text"
-                   placeholder="Type your message..."
-                   disabled>
 
-            <button disabled aria-label="Send message">
-                <i class="fas fa-paper-plane"></i>
-            </button>
-        </div>
+    <label for="chatMessage" class="visually-hidden">
+        Type your message
+    </label>
+
+    <input
+        type="text"
+        id="chatMessage"
+        name="message"
+        placeholder="Type your message..."
+        autocomplete="off"
+        disabled
+    >
+
+    <button type="button" disabled aria-label="Send message">
+        <i class="fas fa-paper-plane"></i>
+    </button>
+
+</div>
 
         <div class="chatbot-footer">
             Virtual Assistant
@@ -437,49 +454,84 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
             <p>We are here to care for you and your little ones.</p>
         </div>
 
-        <form id="popupBookingForm">
+        
+<form id="popupBookingForm">
 
-            <div class="popup-form-group">
-                <label>Full Name</label>
-                <input type="text" name="name" placeholder="Enter your name" required>
-            </div>
+    <div class="popup-form-group">
+        <label for="popupName">Full Name</label>
+        <input
+            type="text"
+            id="popupName"
+            name="name"
+            placeholder="Enter your name"
+            autocomplete="name"
+            required
+        >
+    </div>
 
-            <div class="popup-form-group">
-                <label>Phone Number</label>
-                <input type="tel" name="phone" placeholder="Enter 10 digit number"
-                       pattern="[0-9]{10}" maxlength="10" required>
-            </div>
+    <div class="popup-form-group">
+        <label for="popupPhone">Phone Number</label>
+        <input
+            type="tel"
+            id="popupPhone"
+            name="phone"
+            placeholder="Enter 10 digit number"
+            pattern="[0-9]{10}"
+            maxlength="10"
+            autocomplete="tel"
+            required
+        >
+    </div>
 
-            <div class="popup-form-group">
-                <label>Email Address</label>
-                <input type="email" name="email" placeholder="Enter your email" required>
-            </div>
+    <div class="popup-form-group">
+        <label for="popupEmail">Email Address</label>
+        <input
+            type="email"
+            id="popupEmail"
+            name="email"
+            placeholder="Enter your email"
+            autocomplete="email"
+            required
+        >
+    </div>
 
-            <div class="popup-form-group">
-                <label>Select Department</label>
-                <select name="department" required>
-                    <option value="">Choose a department</option>
-                    <option>Maternity & Obstetrics</option>
-                    <option>Gynecology</option>
-                    <option>High Risk Pregnancy</option>
-                    <option>Sonography & Lab</option>
-                    <option>IVF</option>
-                    <option>Pediatrics</option>
-                    <option>NICU & PICU</option>
-                    <option>Pediatric Pulmonology</option>
-                </select>
-            </div>
+    <div class="popup-form-group">
+        <label for="popupDepartment">Select Department</label>
+        <select
+    id="popupDepartment"
+    name="department"
+    autocomplete="off"
+    required
+>
+            <option value="">Choose a department</option>
+            <option value="Maternity & Obstetrics">Maternity & Obstetrics</option>
+            <option value="Gynecology">Gynecology</option>
+            <option value="High Risk Pregnancy">High Risk Pregnancy</option>
+            <option value="Sonography & Lab">Sonography & Lab</option>
+            <option value="IVF">IVF</option>
+            <option value="Pediatrics">Pediatrics</option>
+            <option value="NICU & PICU">NICU & PICU</option>
+            <option value="Pediatric Pulmonology">Pediatric Pulmonology</option>
+        </select>
+    </div>
 
-            <div class="popup-form-group">
-                <label>Appointment Date</label>
-                <input type="date" id="popupAppointmentDate" name="date" required>
-            </div>
+    <div class="popup-form-group">
+        <label for="popupAppointmentDate">Appointment Date</label>
+        <input
+            type="date"
+            id="popupAppointmentDate"
+            name="date"
+            autocomplete="off"
+            required
+        >
+    </div>
 
-            <button type="submit" class="popup-submit">
-                Submit Appointment Request
-            </button>
+    <button type="submit" class="popup-submit">
+        Submit Appointment Request
+    </button>
 
-        </form>
+</form>
+
 
     </div>
 </div>
@@ -617,42 +669,76 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
         <p>Fill in your details and our team will contact you.</p>
 
-        <form id="ancEnrollmentForm">
+     ```html
+<form id="ancEnrollmentForm">
 
-            <label for="ancName">Full Name</label>
-            <input type="text" id="ancName" name="name"
-                   placeholder="Enter your full name" required>
+    <label for="ancName">Full Name</label>
+    <input
+        type="text"
+        id="ancName"
+        name="name"
+        placeholder="Enter your full name"
+        autocomplete="name"
+        required
+    >
 
-            <label for="ancPhone">Phone Number</label>
-            <input type="tel" id="ancPhone" name="phone"
-                   placeholder="Enter 10 digit mobile number"
-                   pattern="[0-9]{10}" maxlength="10" required>
+    <label for="ancPhone">Phone Number</label>
+    <input
+        type="tel"
+        id="ancPhone"
+        name="phone"
+        placeholder="Enter 10 digit mobile number"
+        pattern="[0-9]{10}"
+        maxlength="10"
+        autocomplete="tel"
+        required
+    >
 
-            <label for="ancEmail">Email Address</label>
-            <input type="email" id="ancEmail" name="email"
-                   placeholder="Enter your email" required>
+    <label for="ancEmail">Email Address</label>
+    <input
+        type="email"
+        id="ancEmail"
+        name="email"
+        placeholder="Enter your email"
+        autocomplete="email"
+        required
+    >
 
-            <label for="ancWeek">Current Pregnancy Week</label>
-            <input type="number" id="ancWeek" name="pregnancyWeek"
-                   min="1" max="42" placeholder="Example: 20" required>
+    <label for="ancWeek">Current Pregnancy Week</label>
+    <input
+        type="number"
+        id="ancWeek"
+        name="pregnancyWeek"
+        min="1"
+        max="42"
+        placeholder="Example: 20"
+        autocomplete="off"
+        required
+    >
 
-            <label for="ancInterest">Interested In</label>
-            <select id="ancInterest" name="interest" required>
-                <option value="">Select a class</option>
-                <option>Prenatal Health & Fitness</option>
-                <option>Labour & Delivery Options</option>
-                <option>Newborn Care Essentials</option>
-                <option>Prenatal Yoga Sessions</option>
-                <option>Dance Therapy</option>
-                <option>Nutrition & Lifestyle Changes</option>
-                <option>All ANC Classes</option>
-            </select>
+    <label for="ancInterest">Interested In</label>
+    <select
+    id="ancInterest"
+    name="interest"
+    autocomplete="off"
+    required
+>
+        <option value="">Select a class</option>
+        <option>Prenatal Health & Fitness</option>
+        <option>Labour & Delivery Options</option>
+        <option>Newborn Care Essentials</option>
+        <option>Prenatal Yoga Sessions</option>
+        <option>Dance Therapy</option>
+        <option>Nutrition & Lifestyle Changes</option>
+        <option>All ANC Classes</option>
+    </select>
 
-            <button type="submit" class="anc-submit-btn">
-                Submit Enrolment
-            </button>
+    <button type="submit" class="anc-submit-btn">
+        Submit Enrolment
+    </button>
 
-        </form>
+</form>
+```
 
     </div>
 
