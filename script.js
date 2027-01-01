@@ -617,3 +617,60 @@ if (ancPopup && openAncForm && closeAncForm) {
         });
     }
 }
+
+
+// FAQ Accordion
+
+const faqItems = document.querySelectorAll(".faq-item");
+
+faqItems.forEach((item) => {
+
+    const question = item.querySelector(".faq-question");
+
+    if (question) {
+        question.addEventListener("click", () => {
+
+            // Close other FAQ items
+            faqItems.forEach((otherItem) => {
+                if (otherItem !== item) {
+                    otherItem.classList.remove("active");
+                }
+            });
+
+            // Toggle selected FAQ
+            item.classList.toggle("active");
+
+        });
+    }
+
+});
+
+
+
+/* Common FAQ Accordion */
+
+document.querySelectorAll(".service-faq-list").forEach((faqList) => {
+
+    const faqItems = faqList.querySelectorAll(".service-faq-item");
+
+    faqItems.forEach((item) => {
+
+        item.addEventListener("toggle", () => {
+
+            if (item.open) {
+
+                faqItems.forEach((otherItem) => {
+
+                    if (otherItem !== item) {
+                        otherItem.open = false;
+                    }
+
+                });
+
+            }
+
+        });
+
+    });
+
+});
