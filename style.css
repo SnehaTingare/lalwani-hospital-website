@@ -3036,3 +3036,202 @@ p {
         font-size: 14px;
     }
 }
+
+
+
+/* ============================= */
+/* BLOG PAGE */
+/* ============================= */
+
+.blog-hero {
+    width: 100%;
+    min-height: 350px;
+
+    background-image: linear-gradient(
+        rgba(16, 38, 79, 0.45),
+        rgba(16, 38, 79, 0.45)
+    ), url("https://c8.alamy.com/comp/2F4KKDE/baby-kids-toy-banner-background-colorful-educational-toys-on-white-background-top-view-flat-lay-copy-space-for-text-2F4KKDE.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    padding: 60px 9%;
+    box-sizing: border-box;
+}
+
+.blog-hero-content {
+    max-width: 750px;
+}
+
+.blog-hero-content span,
+.blogs-heading span {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.blog-hero-content h1 {
+    color: #ffffff;
+    font-size: 45px;
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.blog-hero-content p {
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* BLOG GRID */
+
+.blogs-section {
+    background: #ffffff;
+    padding: 75px 8%;
+}
+
+.blogs-container {
+    max-width: 1250px;
+    margin: auto;
+}
+
+.blogs-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.blogs-heading h2 {
+    color: #10264f;
+    font-size: 35px;
+    margin: 12px 0;
+}
+
+.blogs-heading p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* BLOG CARDS */
+
+.blogs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.blog-card {
+    background: #fff;
+    border: 1px solid #e5edf3;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 30px rgba(16, 38, 79, 0.10);
+}
+
+.blog-image {
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+}
+
+.blog-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.blog-card:hover .blog-image img {
+    transform: scale(1.05);
+}
+
+.blog-content {
+    padding: 25px;
+}
+
+.blog-category {
+    color: #1476b8;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.blog-content h3 {
+    color: #10264f;
+    font-size: 21px;
+    line-height: 1.4;
+    margin: 13px 0;
+}
+
+.blog-content p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.blog-content a {
+    color: #1476b8;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.blog-content a:hover {
+    color: #10264f;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .blogs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .blog-hero-content h1 {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 600px) {
+    .blog-hero {
+        padding: 50px 6%;
+        min-height: 260px;
+    }
+
+    .blog-hero-content h1 {
+        font-size: 30px;
+    }
+
+    .blogs-section {
+        padding: 50px 5%;
+    }
+
+    .blogs-heading h2 {
+        font-size: 28px;
+    }
+
+    .blogs-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .blog-image {
+        height: 220px;
+    }
+}
+
+
