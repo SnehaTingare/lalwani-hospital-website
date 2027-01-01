@@ -2109,63 +2109,696 @@ p {
 }
 
 
-/* Individual Service Pages */
+/* =================================
+   COMMON SERVICE PAGE BANNER
+================================= */
 
-.service-page-banner {
-    min-height: 420px;
+.service-hero {
+    width: 100%;
+    min-height: 300px;
     display: flex;
     align-items: center;
-    padding: 70px 8%;
-    background: url("images/service-banner.jpg") center/cover no-repeat;
+    padding: 60px 9%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-sizing: border-box;
 }
 
-.service-page-content {
-    max-width: 650px;
+.service-hero-content {
+    max-width: 850px;
 }
 
-.service-page-content span {
+.service-hero-content h1 {
+    color: #10264f;
+    font-size: 52px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0 0 20px;
+}
+
+.service-hero-content p {
+    color: #10264f;
+    font-size: 16px;
+    margin: 0;
+}
+
+.service-hero-content a {
+    color: #10264f;
+    text-decoration: none;
+}
+
+.service-hero-content a:hover {
     color: #1476b8;
-    font-weight: bold;
-    letter-spacing: 2px;
 }
 
-.service-page-content h1 {
+
+/* =================================
+   DIFFERENT SERVICE BANNER IMAGES
+================================= */
+
+.maternity-hero {
+    background-image: url("https://www.femmenest.com/app/assets/img/banner/services-banner.webp");
+}
+
+.gynecology-hero {
+    background-image: url("https://www.femmenest.com/app/assets/img/banner/services-banner.webp");
+}
+
+.highrisk-hero {
+    background-image: url("https://www.femmenest.com/app/assets/img/banner/services-banner.webp");
+}
+
+.sonography-hero {
+    background-image: url("https://www.femmenest.com/app/assets/img/banner/services-banner.webp");
+}
+
+.ivf-hero {
+    background-image: url("https://www.femmenest.com/app/assets/img/banner/services-banner.webp");
+}
+
+.pediatrics-hero {
+    background-image: url("https://www.femmenest.com/app/assets/img/banner/services-banner.webp");
+}
+
+.nicu-hero {
+    background-image: url("https://www.femmenest.com/app/assets/img/banner/services-banner.webp");
+}
+
+.pulmonology-hero {
+    background-image: url("https://www.femmenest.com/app/assets/img/banner/services-banner.webp");
+}
+
+
+/* =================================
+   SERVICE PAGE MAIN CONTAINER
+================================= */
+
+.service-page-container {
+    background: #eef7fd;
+    padding: 65px 8%;
+}
+
+.service-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 350px;
+    gap: 55px;
+    align-items: start;
+}
+
+
+/* =================================
+   LEFT SIDE IMAGE
+================================= */
+
+.service-main-content {
+    min-width: 0;
+}
+
+.service-main-image {
+    width: 100%;
+    height: 430px;
+    overflow: hidden;
+    border-radius: 25px;
+}
+
+.service-main-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* =================================
+   SERVICE DESCRIPTION
+================================= */
+
+.service-description {
+    padding: 35px 5px;
+}
+
+.service-small-heading {
     color: #1476b8;
-    font-size: 46px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.service-description h2 {
+    color: #10264f;
+    font-size: 34px;
+    line-height: 1.3;
+    margin: 15px 0 22px;
+}
+
+.service-description h3 {
+    color: #10264f;
+    font-size: 23px;
+    margin: 30px 0 18px;
+}
+
+.service-description p {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+
+/* =================================
+   SERVICE BENEFITS LIST
+================================= */
+
+.service-benefits {
+    list-style: none;
+    padding: 0;
     margin: 20px 0;
 }
 
-.service-page-content p {
+.service-benefits li {
     color: #444;
-    font-size: 18px;
-    line-height: 1.7;
+    font-size: 16px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.6;
 }
 
+.service-benefits i {
+    color: #1476b8;
+    margin-top: 4px;
+}
+
+
+/* =================================
+   APPOINTMENT BUTTON
+================================= */
+
 .service-book-btn {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
     background: #1476b8;
     color: white;
-    padding: 14px 28px;
+    padding: 15px 27px;
     border-radius: 30px;
     text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 20px;
+    transition: 0.3s ease;
+}
+
+.service-book-btn:hover {
+    background: #10264f;
+    transform: translateY(-3px);
+}
+
+
+/* =================================
+   RIGHT SIDE SERVICE NAVIGATION
+================================= */
+
+.service-sidebar {
+    background: #fff;
+    padding: 35px 30px;
+    border-radius: 25px;
+}
+
+.service-sidebar h2 {
+    color: #10264f;
+    font-size: 25px;
+    font-weight: 600;
+    margin: 0 0 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.service-sidebar h2 i {
+    color: #1476b8;
+    font-size: 22px;
+}
+
+.service-sidebar-links {
+    display: flex;
+    flex-direction: column;
+}
+
+.service-sidebar-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 19px 0;
+    border-bottom: 1px solid #e5e5e5;
+    color: #10264f;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    transition: 0.3s ease;
+}
+
+.service-sidebar-links a i {
+    color: #1476b8;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.service-sidebar-links a:hover,
+.service-sidebar-links a.active {
+    color: #1476b8;
+}
+
+.service-sidebar-links a.active i {
+    background: #1476b8;
+    color: white;
+    padding: 12px;
+    border-radius: 50%;
+}
+
+
+/* =================================
+   SIDEBAR CONTACT BOX
+================================= */
+
+.service-sidebar-contact {
+    background: #eef7fd;
+    padding: 22px;
+    border-radius: 15px;
+    margin-top: 30px;
+}
+
+.service-sidebar-contact h3 {
+    color: #10264f;
+    font-size: 19px;
+    margin: 0 0 10px;
+}
+
+.service-sidebar-contact p {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.service-sidebar-contact a {
+    color: #1476b8;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 1000px) {
+
+    .service-layout {
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 30px;
+    }
+
+    .service-page-container {
+        padding: 50px 5%;
+    }
+
+    .service-hero-content h1 {
+        font-size: 42px;
+    }
+
+}
+
+@media (max-width: 750px) {
+
+    .service-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .service-sidebar {
+        order: 2;
+    }
+
+    .service-main-image {
+        height: 320px;
+    }
+
+    .service-hero {
+        min-height: 250px;
+        padding: 45px 6%;
+    }
+
+    .service-hero-content h1 {
+        font-size: 34px;
+    }
+
+    .service-description h2 {
+        font-size: 28px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .service-page-container {
+        padding: 35px 5%;
+    }
+
+    .service-main-image {
+        height: 240px;
+        border-radius: 18px;
+    }
+
+    .service-hero-content h1 {
+        font-size: 29px;
+    }
+
+    .service-hero-content p {
+        font-size: 13px;
+    }
+
+    .service-sidebar {
+        padding: 25px 20px;
+    }
+
+    .service-description h2 {
+        font-size: 25px;
+    }
+
+}
+
+
+
+/* =================================
+   MATERNITY PAGE SECTIONS
+================================= */
+
+.maternity-info-section {
+    margin-top: 55px;
+    padding-top: 35px;
+    border-top: 1px solid #dce8ef;
+}
+
+.maternity-info-section h2 {
+    color: #10264f;
+    font-size: 30px;
+    margin: 0 0 20px;
+    line-height: 1.4;
+}
+
+.maternity-info-section h3 {
+    color: #10264f;
+    font-size: 21px;
+    margin: 25px 0 15px;
+}
+
+.maternity-info-section h4 {
+    color: #10264f;
+    font-size: 17px;
+    margin: 20px 0 12px;
+}
+
+.maternity-info-section p {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.85;
+}
+
+
+/* DOCTOR CARDS */
+
+.maternity-doctors-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.maternity-doctor-card {
+    background: #fff;
+    border: 1px solid #e1edf4;
+    border-radius: 18px;
+    padding: 25px;
+}
+
+.maternity-doctor-card h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 21px;
+}
+
+.maternity-doctor-card span {
+    color: #1476b8;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.maternity-doctor-card p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+
+/* PREGNANCY JOURNEY */
+
+.pregnancy-journey-list {
+    margin-top: 30px;
+}
+
+.journey-item {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+    align-items: flex-start;
+}
+
+.journey-item > span {
+    min-width: 45px;
+    height: 45px;
+    background: #1476b8;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.journey-item h3 {
+    margin: 0 0 8px;
+}
+
+.journey-item p {
+    margin: 0;
+}
+
+
+/* TWO COLUMN INFORMATION */
+
+.maternity-two-column {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.maternity-two-column > div {
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid #e1edf4;
+}
+
+
+/* WARNING SIGNS */
+
+.maternity-warning-section {
+    margin-top: 55px;
+    padding: 30px;
+    background: #fff7f1;
+    border-left: 5px solid #dc8745;
+    border-radius: 12px;
+}
+
+.maternity-warning-section h2 {
+    color: #9a4c20;
+    font-size: 26px;
+    margin: 0 0 15px;
+}
+
+.maternity-warning-section h2 i {
+    margin-right: 10px;
+}
+
+.maternity-warning-section p {
+    color: #5e514a;
+    line-height: 1.8;
+}
+
+.maternity-warning-section .service-benefits i {
+    color: #c66b36;
+}
+
+
+/* PATIENT TESTIMONIALS */
+
+.maternity-testimonials {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.maternity-testimonial-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #e1edf4;
+}
+
+.maternity-testimonial-card h3 {
+    color: #1476b8;
+    font-size: 18px;
+    margin: 0 0 12px;
+}
+
+.maternity-testimonial-card p {
+    font-size: 14px;
+    font-style: italic;
+    margin: 0;
+}
+
+.testimonial-note {
+    font-size: 12px !important;
+    color: #777 !important;
+    margin-top: 15px;
+}
+
+
+/* AREAS WE SERVE */
+
+.maternity-area-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
     margin-top: 20px;
 }
 
-.service-page-details {
-    padding: 70px 8%;
+.maternity-area-list span {
+    background: #fff;
+    border: 1px solid #dce8ef;
+    color: #1476b8;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* FINAL APPOINTMENT SECTION */
+
+.maternity-appointment-section {
+    margin-top: 55px;
+    padding: 35px;
+    background: #e2f1fa;
+    border-radius: 20px;
     text-align: center;
 }
 
-.service-page-details h2 {
-    color: #1476b8;
-    font-size: 34px;
-    margin-bottom: 20px;
+.maternity-appointment-section h2 {
+    color: #10264f;
+    font-size: 30px;
+    margin: 0 0 15px;
 }
 
-.service-page-details p {
+.maternity-appointment-section p {
     color: #555;
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.8;
-    max-width: 900px;
-    margin: auto;
 }
+
+.maternity-appointment-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.service-call-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 27px;
+    border: 2px solid #1476b8;
+    border-radius: 30px;
+    color: #1476b8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+
+    .maternity-doctors-grid,
+    .maternity-two-column,
+    .maternity-testimonials {
+        grid-template-columns: 1fr;
+    }
+
+    .maternity-info-section h2 {
+        font-size: 25px;
+    }
+
+    .maternity-warning-section {
+        padding: 22px;
+    }
+
+    .maternity-appointment-section {
+        padding: 25px 18px;
+    }
+
+    .maternity-appointment-section h2 {
+        font-size: 25px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .journey-item {
+        gap: 12px;
+    }
+
+    .journey-item > span {
+        min-width: 38px;
+        height: 38px;
+        font-size: 13px;
+    }
+
+    .maternity-doctor-card {
+        padding: 20px;
+    }
+
+    .maternity-area-list {
+        gap: 8px;
+    }
+
+    .maternity-area-list span {
+        font-size: 12px;
+        padding: 8px 13px;
+    }
+
+}
+
